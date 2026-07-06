@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #3FC97C;
+  color: #04140D;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #04140D;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B8B4C;
+  border-radius: 999px;
+}
+
+/* Utility classes reused across the site */
+@layer components {
+  .eyebrow {
+    @apply font-mono text-xs tracking-widest2 uppercase text-stallion-400;
+  }
+
+  .heading-display {
+    @apply font-display tracking-wide uppercase;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-sm bg-stallion-500 px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider text-pitch-950 transition-all hover:bg-stallion-400 hover:shadow-glow;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 rounded-sm border border-stallion-500/50 px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider text-stallion-400 transition-all hover:border-stallion-400 hover:bg-stallion-500/10;
+  }
+
+  .section-pad {
+    @apply px-6 py-20 sm:px-10 lg:px-20;
+  }
+
+  .card-panel {
+    @apply relative overflow-hidden rounded-md border border-white/5 bg-pitch-900/60 backdrop-blur-sm;
+  }
+
+  .stitch-line {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(212, 175, 55, 0.6) 0px,
+      rgba(212, 175, 55, 0.6) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
